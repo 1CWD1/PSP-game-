@@ -6,6 +6,15 @@ jobs:
     container: pspdev/pspdev:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Convert images to C
+        run: |
+          python3 -c '
+          for idx, fn in enumerate(["bg1.png.JPG", "bg2.png.JPG", "bg3.png.JPG"], 1):
+              data = open(fn, "rb").read()
+              with open(f"img{idx}.h", "w") as f:
+                  f.write(f"unsigned char img{idx}[] = {{" + ",".join(map(str, data)) + "};\n")
+                  f.write(f"unsigned int size_img{idx} = {len(data)};\n")
+          '
       - run: make
       - uses: actions/upload-artifact@v4
         with:
