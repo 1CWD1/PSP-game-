@@ -6,12 +6,13 @@ jobs:
     container: pspdev/pspdev:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Pack images
+        run: |
+          xxd -i bg1.png.JPG > img1.h
+          xxd -i bg2.png.JPG > img2.h
+          xxd -i bg3.png.JPG > img3.h
       - run: make
       - uses: actions/upload-artifact@v4
         with:
           name: FemmeSouleBar-PSP
-          path: |
-            EBOOT.PBP
-            *.png
-            *.JPG
-          if-no-files-found: ignore
+          path: EBOOT.PBP
