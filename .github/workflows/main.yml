@@ -9,11 +9,13 @@ jobs:
       - name: Pack images
         run: |
           for i in 1 2 3; do
+            F=$(ls bg${i}* | head -n 1)
             echo "unsigned char img${i}[] = {" > img${i}.h
-            od -An -tx1 -v bg${i}.png.JPG | tr -s ' ' '\n' | grep -v '^$' | sed 's/^/0x/;s/$/,/' >> img${i}.h
+            od -An -tx1 -v "$F" | tr -s ' ' '\n' | grep -v '^$' | sed 's/^/0x/;s/$/,/' >> img${i}.h
             echo "};" >> img${i}.h
-            echo "unsigned int size_img${i} = $(wc -c < bg${i}.png.JPG);" >> img${i}.h
+            echo "unsigned int size_img${i} = $(wc -c < "$F");" >> img${i}.h
           done
+          sed -i '1i #include "img1.h"\n#include "img2.h"\n#include "img3.h"' main.c
       - run: make
       - uses: actions/upload-artifact@v4
         with:
