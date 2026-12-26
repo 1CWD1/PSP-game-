@@ -10,4 +10,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: FemmeSouleBar-PSP
-          path: EBOOT.PBP
+          path: |
+            EBOOT.PBP
+            *.png
+            *.JPG
+          if-no-files-found: ignore
