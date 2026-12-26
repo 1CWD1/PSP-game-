@@ -1,4 +1,5 @@
 #include <pspkernel.h>
+#include <stdio.h>
 #include <pspdebug.h>
 #include <pspctrl.h>
 #include <stdlib.h>
