@@ -8,14 +8,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pack images
         run: |
+          rm -f img1.h img2.h img3.h
           for i in 1 2 3; do
             F=$(ls bg${i}* | head -n 1)
             echo "unsigned char img${i}[] = {" > img${i}.h
-            od -An -tx1 -v "$F" | tr -s ' ' '\n' | grep -v '^$' | sed 's/^/0x/;s/$/,/' >> img${i}.h
+            hexdump -v -e '1/1 "0x%02x,"' "$F" >> img${i}.h
             echo "};" >> img${i}.h
             echo "unsigned int size_img${i} = $(wc -c < "$F");" >> img${i}.h
           done
-          sed -i '1i #include "img1.h"\n#include "img2.h"\n#include "img3.h"' main.c
       - run: make
       - uses: actions/upload-artifact@v4
         with:
