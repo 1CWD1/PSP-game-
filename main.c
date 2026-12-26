@@ -7,6 +7,10 @@
 #include <time.h>
 #include <string.h>
 
+#include "img1.h"
+#include "img2.h"
+#include "img3.h"
+
 PSP_MODULE_INFO("FemmeSouleBar2D", 0, 1, 0);
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER | THREAD_ATTR_VFPU);
 
@@ -194,12 +198,10 @@ int main(int argc, char *argv[]) {
     screen = SDL_SetVideoMode(SCREEN_W, SCREEN_H, 32, SDL_SWSURFACE);
     srand(time(NULL));
 
-    bg1 = IMG_Load("bg1.png.JPG");
-    if (!bg1) bg1 = IMG_Load("bg1.png");
-    bg2 = IMG_Load("bg2.png.JPG");
-    if (!bg2) bg2 = IMG_Load("bg2.png");
-    bg3 = IMG_Load("bg3.png.JPG");
-    if (!bg3) bg3 = IMG_Load("bg3.png");
+    // Загружаем картинки прямо из памяти EBOOT.PBP!
+    bg1 = IMG_Load_RW(SDL_RWFromConstMem(bg1_png_JPG, bg1_png_JPG_len), 1);
+    bg2 = IMG_Load_RW(SDL_RWFromConstMem(bg2_png_JPG, bg2_png_JPG_len), 1);
+    bg3 = IMG_Load_RW(SDL_RWFromConstMem(bg3_png_JPG, bg3_png_JPG_len), 1);
 
     SceCtrlData pad;
     u32 oldButtons = 0;
@@ -273,4 +275,3 @@ int main(int argc, char *argv[]) {
     SDL_Quit();
     return 0;
 }
-
