@@ -7,12 +7,9 @@
 #include <time.h>
 #include <string.h>
 
-extern unsigned char img1[];
-extern unsigned int size_img1;
-extern unsigned char img2[];
-extern unsigned int size_img2;
-extern unsigned char img3[];
-extern unsigned int size_img3;
+#include "img1.h"
+#include "img2.h"
+#include "img3.h"
 
 PSP_MODULE_INFO("FemmeSouleBar2D", 0, 1, 0);
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER | THREAD_ATTR_VFPU);
