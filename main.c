@@ -194,12 +194,12 @@ int main(int argc, char *argv[]) {
     screen = SDL_SetVideoMode(SCREEN_W, SCREEN_H, 32, SDL_SWSURFACE);
     srand(time(NULL));
 
-    bg1 = IMG_Load("bg1.png.JPG");
-    if (!bg1) bg1 = IMG_Load("bg1.png");
-    bg2 = IMG_Load("bg2.png.JPG");
-    if (!bg2) bg2 = IMG_Load("bg2.png");
-    bg3 = IMG_Load("bg3.png.JPG");
-    if (!bg3) bg3 = IMG_Load("bg3.png");
+    const char *p1[] = {"bg1.png.JPG", "bg1.png", "bg1.jpg", "ms0:/PSP/GAME/FemmeSoul/bg1.png.JPG", "ms0:/PSP/GAME/FemmeSoul/bg1.png", NULL};
+    const char *p2[] = {"bg2.png.JPG", "bg2.png", "bg2.jpg", "ms0:/PSP/GAME/FemmeSoul/bg2.png.JPG", "ms0:/PSP/GAME/FemmeSoul/bg2.png", NULL};
+    const char *p3[] = {"bg3.png.JPG", "bg3.png", "bg3.jpg", "ms0:/PSP/GAME/FemmeSoul/bg3.png.JPG", "ms0:/PSP/GAME/FemmeSoul/bg3.png", NULL};
+    for (int i = 0; p1[i] && !bg1; i++) bg1 = IMG_Load(p1[i]);
+    for (int i = 0; p2[i] && !bg2; i++) bg2 = IMG_Load(p2[i]);
+    for (int i = 0; p3[i] && !bg3; i++) bg3 = IMG_Load(p3[i]);
 
     SceCtrlData pad;
     u32 oldButtons = 0;
@@ -273,4 +273,3 @@ int main(int argc, char *argv[]) {
     SDL_Quit();
     return 0;
 }
-
