@@ -6,15 +6,14 @@ jobs:
     container: pspdev/pspdev:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Convert images to C
+      - name: Pack images
         run: |
-          python3 -c '
-          for idx, fn in enumerate(["bg1.png.JPG", "bg2.png.JPG", "bg3.png.JPG"], 1):
-              data = open(fn, "rb").read()
-              with open(f"img{idx}.h", "w") as f:
-                  f.write(f"unsigned char img{idx}[] = {{" + ",".join(map(str, data)) + "};\n")
-                  f.write(f"unsigned int size_img{idx} = {len(data)};\n")
-          '
+          for i in 1 2 3; do
+            echo "unsigned char img${i}[] = {" > img${i}.h
+            od -An -tx1 -v bg${i}.png.JPG | tr -s ' ' '\n' | grep -v '^$' | sed 's/^/0x/;s/$/,/' >> img${i}.h
+            echo "};" >> img${i}.h
+            echo "unsigned int size_img${i} = $(wc -c < bg${i}.png.JPG);" >> img${i}.h
+          done
       - run: make
       - uses: actions/upload-artifact@v4
         with:
